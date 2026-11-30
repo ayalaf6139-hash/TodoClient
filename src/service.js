@@ -21,9 +21,11 @@ axios.interceptors.response.use(
   error => {
     console.error('API error:', error.response?.status, error.message);
 
-    // 401 = המשתמש לא מחובר או שהטוקן פג תוקף -> מעבר לדף לוגין
-    // (לא בקריאת login עצמה, שם 401 פירושו סיסמה שגויה ומוצגת הודעה בדף)
-    if (error.response?.status === 401 && !error.config.url.includes('/login')) {
+    // 401 על בקשה שנשלח בה טוקן = הטוקן פג תוקף / לא תקין -> מעבר לדף לוגין
+    // אורח (בלי טוקן) לא מועבר ללוגין, כדי שיוכל להישאר ברשימת האורחים
+    // (וגם לא בקריאת login עצמה, שם 401 פירושו סיסמה שגויה ומוצגת הודעה בדף)
+    const sentToken = !!error.config?.headers?.Authorization;
+    if (error.response?.status === 401 && sentToken && !error.config.url.includes('/login')) {
       localStorage.removeItem(TOKEN_KEY);
       window.location.href = '/login';
     }

@@ -6,8 +6,12 @@ function App() {
   const [todos, setTodos] = useState([]);
 
   async function getTodos() {
-    const todos = await service.getTasks();
-    setTodos(todos);
+    try {
+      const todos = await service.getTasks();
+      setTodos(todos);
+    } catch {
+      setTodos([]); // השגיאה כבר נרשמה בלוג ב-interceptor
+    }
   }
 
   async function createTodo(e) {
