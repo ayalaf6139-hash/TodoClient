@@ -1,5 +1,5 @@
 import React from 'react';
-import ReactDOM from 'react-dom';
+import { createRoot } from 'react-dom/client';
 import App from './App';
 import AuthPage from './AuthPage';
 
@@ -10,4 +10,4 @@ if (path === '/login') page = <AuthPage mode="login" />;
 else if (path === '/register') page = <AuthPage mode="register" />;
 else page = <App />;
 
-ReactDOM.render(page, document.getElementById('root'));
+createRoot(document.getElementById('root')).render(page);
