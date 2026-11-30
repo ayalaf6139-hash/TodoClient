@@ -28,11 +28,7 @@ function App() {
   }
 
   useEffect(() => {
-    // משתמש שלא התחבר מועבר ישר לדף לוגין
-    if (!service.isLoggedIn()) {
-      window.location.href = '/login';
-      return;
-    }
+    // הרשימה פתוחה גם למי שלא התחבר (כניסה כאורח)
     getTodos();
   }, []);
 
@@ -61,7 +57,9 @@ function App() {
       </section>
       <footer className="footer">
         {/* position+zIndex: כדי שהכפתור יהיה מעל שכבת העיצוב (footer:before) שמכסה אותו */}
-        <button onClick={service.logout} style={{ cursor: "pointer", position: "relative", zIndex: 1 }}>התנתקות</button>
+        {service.isLoggedIn()
+          ? <button onClick={service.logout} style={{ cursor: "pointer", position: "relative", zIndex: 1 }}>התנתקות</button>
+          : <a href="/login" style={{ position: "relative", zIndex: 1 }}>התחברות / הרשמה</a>}
       </footer>
     </section >
   );

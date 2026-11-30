@@ -46,6 +46,8 @@ function AuthPage({ mode }) {
         {isLogin
           ? <>אין לך משתמש? <a href="/register">להרשמה</a></>
           : <>יש לך כבר משתמש? <a href="/login">להתחברות</a></>}
+        <br />
+        <a href="/">כניסה כאורח, בלי התחברות</a>
       </p>
     </section>
   );
